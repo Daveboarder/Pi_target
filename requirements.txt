@@ -1,0 +1,9 @@
+Flask>=3.0
+numpy>=1.24
+opencv-python>=4.8
+PyYAML>=6.0
+
+# Raspberry Pi Camera module support.
+# On Raspberry Pi OS install the system package instead of pip:
+#   sudo apt install -y python3-picamera2
+# (picamera2 is only needed when camera.source = picamera2)

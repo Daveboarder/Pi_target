@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Live{% endblock %}
+{% block nav_live %}active{% endblock %}
+
+{% block content %}
+<div class="live-grid">
+    <section class="panel target-panel">
+        <canvas id="target" width="520" height="520"></canvas>
+        <div class="camera-view">
+            <button id="camera-toggle">Show camera</button>
+            <img id="camera-feed" class="hidden" alt="camera live view">
+        </div>
+    </section>
+
+    <section class="panel control-panel">
+        <div id="session-controls">
+            <div id="no-session" class="hidden">
+                <h2>No active session</h2>
+                <label for="session-user">Shooter</label>
+                <select id="session-user"></select>
+                <label for="session-name">Session name</label>
+                <input type="text" id="session-name" placeholder="e.g. Evening practice">
+                <button id="start-btn" class="primary">Start session</button>
+            </div>
+
+            <div id="active-session" class="hidden">
+                <h2 id="session-title">Session</h2>
+                <div id="session-user-label" class="subtle"></div>
+                <div class="stat-grid">
+                    <div class="stat"><span id="stat-count">0</span><label>Shots</label></div>
+                    <div class="stat"><span id="stat-total">0</span><label>Total</label></div>
+                    <div class="stat"><span id="stat-avg">0</span><label>Average</label></div>
+                    <div class="stat"><span id="stat-best">0</span><label>Best</label></div>
+                    <div class="stat"><span id="stat-group">0</span><label>Group</label></div>
+                </div>
+                <div class="button-row">
+                    <button id="undo-btn">Undo last</button>
+                    <button id="stop-btn" class="danger">Stop session</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="camera-warning" class="warning hidden"></div>
+
+        <h3>Shots</h3>
+        <ol id="shot-list" class="shot-list"></ol>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='target.js') }}"></script>
+<script src="{{ url_for('static', filename='live.js') }}"></script>
+{% endblock %}

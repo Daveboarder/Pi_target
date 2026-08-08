@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+{% block nav_history %}active{% endblock %}
+
+{% block head %}
+<script src="https://www.gstatic.com/charts/loader.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="history-grid">
+    <section class="panel">
+        <div class="section-head">
+            <h2>Sessions</h2>
+            <div class="filter">
+                <label for="user-filter">Shooter</label>
+                <select id="user-filter">
+                    <option value="">All shooters</option>
+                </select>
+            </div>
+        </div>
+        <table class="session-table">
+            <thead>
+                <tr>
+                    <th>Name</th><th>Shooter</th><th>Started</th><th>Shots</th>
+                    <th>Total</th><th>Avg</th><th></th>
+                </tr>
+            </thead>
+            <tbody id="session-rows"></tbody>
+        </table>
+    </section>
+
+    <section class="panel" id="detail-panel">
+        <h2 id="detail-title">Select a session</h2>
+        <div class="detail-body">
+            <canvas id="detail-target" width="420" height="420"></canvas>
+            <div class="detail-side">
+                <div class="stat-grid">
+                    <div class="stat"><span id="d-count">0</span><label>Shots</label></div>
+                    <div class="stat"><span id="d-total">0</span><label>Total</label></div>
+                    <div class="stat"><span id="d-avg">0</span><label>Average</label></div>
+                    <div class="stat"><span id="d-group">0</span><label>Group</label></div>
+                </div>
+                <div id="score-chart" class="chart"></div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='target.js') }}"></script>
+<script src="{{ url_for('static', filename='history.js') }}"></script>
+{% endblock %}

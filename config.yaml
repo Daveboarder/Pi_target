@@ -1,0 +1,55 @@
+# Pi Laser Target Scorer configuration
+# Edit values here and restart the app (or use the web UI where noted).
+
+camera:
+  # "picamera2" for the Raspberry Pi Camera module, or "usb" for a USB webcam.
+  source: picamera2
+  usb_index: 0          # OpenCV device index when source = usb
+  width: 1280
+  height: 720
+  fps: 30
+  rotation: 0           # 0, 90, 180 or 270 degrees
+  # Manual exposure helps the laser dot saturate while the scene stays dark.
+  # Set to -1 to leave the camera on auto exposure.
+  exposure: -1
+
+detection:
+  # Laser colour to track. Red wraps around the HSV hue circle so two ranges
+  # are used. Values are OpenCV HSV: H 0-179, S 0-255, V 0-255.
+  hsv_lower_1: [0, 120, 180]
+  hsv_upper_1: [10, 255, 255]
+  hsv_lower_2: [170, 120, 180]
+  hsv_upper_2: [179, 255, 255]
+  min_area: 2           # minimum blob size in pixels
+  max_area: 800         # maximum blob size in pixels (rejects big reflections)
+  brightness_diff: 40   # blob must be this much brighter than rolling background
+  background_alpha: 0.1 # rolling-background update rate (0-1, higher = faster)
+  # After a hit, ignore new detections for this long so one flash = one shot.
+  cooldown_ms: 500
+
+target:
+  # Ring definitions, innermost value should have the highest points.
+  # outer_fraction is the ring's outer edge as a fraction of the calibrated
+  # radius. A hit is scored with the innermost ring whose outer edge it is
+  # inside of. Edit freely to match your printed target.
+  rings:
+    - {outer_fraction: 1.00, points: 1}
+    - {outer_fraction: 0.90, points: 2}
+    - {outer_fraction: 0.80, points: 3}
+    - {outer_fraction: 0.70, points: 4}
+    - {outer_fraction: 0.60, points: 5}
+    - {outer_fraction: 0.50, points: 6}
+    - {outer_fraction: 0.40, points: 7}
+    - {outer_fraction: 0.30, points: 8}
+    - {outer_fraction: 0.20, points: 9}
+    - {outer_fraction: 0.10, points: 10}
+  # Points awarded when a hit lands outside the outermost ring.
+  miss_points: 0
+
+web:
+  host: 0.0.0.0         # 0.0.0.0 exposes the dashboard on the local network
+  port: 8000
+
+database:
+  path: data/laser_target.db
+  calibration_path: data/calibration.json

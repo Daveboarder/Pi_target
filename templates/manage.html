@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Manage{% endblock %}
+{% block nav_manage %}active{% endblock %}
+
+{% block content %}
+<div class="manage-grid">
+    <section class="panel">
+        <h2>Shooters</h2>
+        <p class="hint">
+            Add each person who uses this target. Sessions are recorded per
+            shooter so scores stay separate.
+        </p>
+        <div class="add-user-row">
+            <input type="text" id="new-user" placeholder="New shooter name">
+            <button id="add-user-btn" class="primary">Add</button>
+        </div>
+        <div id="user-msg" class="warning hidden"></div>
+        <table class="session-table">
+            <thead>
+                <tr><th>Name</th><th>Sessions</th><th></th></tr>
+            </thead>
+            <tbody id="user-rows"></tbody>
+        </table>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='manage.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Calibrate{% endblock %}
+{% block nav_calibrate %}active{% endblock %}
+
+{% block content %}
+<div class="calibrate-grid">
+    <section class="panel">
+        <h2>Camera view</h2>
+        <div class="mode-row">
+            <label class="radio">
+                <input type="radio" name="mode" value="circle" checked>
+                Simple (square-on)
+            </label>
+            <label class="radio">
+                <input type="radio" name="mode" value="quad">
+                Perspective (4-point)
+            </label>
+        </div>
+        <p class="hint" id="mode-hint"></p>
+        <div class="snapshot-wrap">
+            <img id="snapshot" alt="camera live view">
+            <canvas id="overlay"></canvas>
+        </div>
+        <div class="button-row">
+            <button id="reset-btn">Reset points</button>
+            <button id="auto-btn" class="primary">Auto detect</button>
+        </div>
+        <div id="calib-msg" class="warning hidden"></div>
+    </section>
+
+    <section class="panel">
+        <h2>Calibration</h2>
+
+        <div id="circle-fields">
+            <div class="field"><label>Center X</label><input type="number" id="cx"></div>
+            <div class="field"><label>Center Y</label><input type="number" id="cy"></div>
+            <div class="field"><label>Radius</label><input type="number" id="radius"></div>
+        </div>
+
+        <div id="quad-fields" class="hidden">
+            <ol id="point-list" class="point-list">
+                <li>Top edge <span></span></li>
+                <li>Right edge <span></span></li>
+                <li>Bottom edge <span></span></li>
+                <li>Left edge <span></span></li>
+            </ol>
+        </div>
+
+        <div class="button-row">
+            <button id="save-btn" class="primary">Save calibration</button>
+        </div>
+        <p class="hint">
+            Mount the camera and target so both stay fixed, then calibrate.
+            Use Perspective mode when the camera cannot be placed square to the
+            target.
+        </p>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='calibrate.js') }}"></script>
+{% endblock %}

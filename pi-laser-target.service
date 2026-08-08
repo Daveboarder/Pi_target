@@ -1,0 +1,19 @@
+[Unit]
+Description=Pi Laser Target Scorer
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# Adjust User and paths to match your Raspberry Pi setup.
+User=pi
+Group=video
+WorkingDirectory=/home/pi/pi_laser_target
+Environment=PYTHONUNBUFFERED=1
+# Served by waitress (system python3). Single process only: the camera can be
+# opened by just one process, so scale with --threads, never multiple workers.
+ExecStart=/usr/bin/waitress-serve --host=0.0.0.0 --port=8000 --threads=8 app:app
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
